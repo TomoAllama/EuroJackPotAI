@@ -1,0 +1,14 @@
+{
+  "name": "eurojackpot-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "import:draws": "node scripts/import-eurojackpot-draws.mjs data/eurojackpot-last-5-years.csv",
+    "import:draws:dry": "node scripts/import-eurojackpot-draws.mjs data/eurojackpot-last-5-years.csv --dry-run",
+    "admin:set": "node scripts/set-admin.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.7.0"
+  }
+}

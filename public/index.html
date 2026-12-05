@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>EuroJackpot AI</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=20260624-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=20260624-icon">
+    <link rel="manifest" href="manifest.json?v=20260624-icon">
+    <link rel="stylesheet" href="style.css?v=20260624-history-tabs">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="header">
+
+        <button class="menu-btn" id="menuBtn" aria-label="Otworz menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="logo">
+            <i class="fa-solid fa-coins"></i>
+            <h1>EuroJackpot AI</h1>
+        </div>
+
+        <button class="update-btn" id="updateBtn" aria-label="Odswiez dane">
+            <i class="fa-solid fa-arrows-rotate"></i>
+        </button>
+
+        <button class="logout-btn" id="logoutBtn" aria-label="Wyloguj">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+
+    </header>
+
+    <aside class="sidebar">
+
+        <nav>
+
+            <a class="active" data-view="dashboard">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a data-view="stats">
+                <i class="fa-solid fa-chart-column"></i>
+                Statystyki
+            </a>
+
+            <a data-view="ai">
+                <i class="fa-solid fa-brain"></i>
+                AI
+            </a>
+
+            <a data-view="saved">
+                <i class="fa-solid fa-star"></i>
+                Zapisane
+            </a>
+
+            <a data-view="history">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Historia
+            </a>
+
+            <a class="admin-only" data-view="settings">
+                <i class="fa-solid fa-gear"></i>
+                Ustawienia
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <main class="main">
+
+        <section class="auth-screen active" id="authScreen">
+            <section class="card auth-card">
+                <div>
+                    <h2>Logowanie</h2>
+                    <p class="muted">Zaloguj sie, aby korzystac z danych online. Konto admina moze dodatkowo dodawac nowe losowania.</p>
+                </div>
+
+                <form class="auth-form" id="authForm">
+                    <label class="field">
+                        Email
+                        <input id="authEmail" type="email" autocomplete="email" required>
+                    </label>
+                    <label class="field">
+                        Haslo
+                        <input id="authPassword" type="password" autocomplete="current-password" required>
+                    </label>
+
+                    <div class="ai-actions">
+                        <button type="submit"><i class="fa-solid fa-right-to-bracket"></i> Zaloguj</button>
+                        <button type="button" class="secondary" id="registerBtn"><i class="fa-solid fa-user-plus"></i> Utworz konto</button>
+                    </div>
+
+                    <div class="status-line" id="authMessage">Firebase Auth: email i haslo.</div>
+                </form>
+            </section>
+        </section>
+
+        <section class="view active" id="dashboard">
+
+            <section class="card last-draw">
+
+                <h2>Ostatnie losowanie</h2>
+
+                <div class="balls">
+
+                    <div class="ball">7</div>
+                    <div class="ball">14</div>
+                    <div class="ball">23</div>
+                    <div class="ball">35</div>
+                    <div class="ball">48</div>
+
+                    <div class="ball euro">3</div>
+                    <div class="ball euro">10</div>
+
+                </div>
+
+            </section>
+
+            <section class="grid">
+
+                <div class="card stat">
+                    <span>Losowań</span>
+                    <h3>812</h3>
+                </div>
+
+                <div class="card stat">
+                    <span>Model</span>
+                    <h3>v1</h3>
+                </div>
+
+                <div class="card stat">
+                    <span>Skuteczność</span>
+                    <h3>--</h3>
+                </div>
+
+                <div class="card stat">
+                    <span>Aktualizacja</span>
+                    <h3>Dzisiaj</h3>
+                </div>
+
+            </section>
+
+            <section class="grid">
+
+                <div class="card">
+                    <h3>Hot Numbers</h3>
+                    <div class="numbers">
+                        <span>17</span><span>42</span><span>8</span><span>29</span><span>35</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Cold Numbers</h3>
+                    <div class="numbers">
+                        <span>5</span><span>13</span><span>22</span><span>31</span><span>49</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="card generator">
+
+                <div class="generator-header">
+
+                    <h2>Generator AI</h2>
+
+                    <button id="generateBtn">
+                        Generuj
+                    </button>
+
+                </div>
+
+                <div class="generated-list">
+
+                    <div class="generated-item">
+                        <span>#1</span>
+                        <div>7 14 23 35 48 | 3 10</div>
+                        <strong>94.6%</strong>
+                    </div>
+
+                    <div class="generated-item">
+                        <span>#2</span>
+                        <div>9 18 24 37 44 | 1 8</div>
+                        <strong>92.8%</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="card history">
+
+                <h2>Historia</h2>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Liczby</th>
+                            <th>Euro</th>
+                            <th>Suma</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="dashboardHistoryTable">
+
+                        <tr>
+                            <td>20.06.2026</td>
+                            <td>7 14 23 35 48</td>
+                            <td>3 10</td>
+                            <td>127</td>
+                        </tr>
+
+                        <tr>
+                            <td>17.06.2026</td>
+                            <td>5 18 21 33 46</td>
+                            <td>1 8</td>
+                            <td>123</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        </section>
+
+        <section class="view" id="stats">
+            <section class="card">
+                <h2>Statystyki liczb</h2>
+                <div class="chart-list" id="frequencyChart"></div>
+            </section>
+
+            <section class="grid two">
+                <div class="card">
+                    <h3>Najczestsze euro</h3>
+                    <div class="numbers" id="euroHotNumbers"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Zakres sum</h3>
+                    <div class="range-meter">
+                        <span>80</span>
+                        <div><span id="sumRangeBar"></span></div>
+                        <span>180</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+                <div class="card stat-chart">
+                    <h3>Rozklad sum</h3>
+                    <div class="mini-bars" id="sumBucketsChart"></div>
+                </div>
+
+                <div class="card stat-chart">
+                    <h3>Parzyste liczby</h3>
+                    <div class="mini-bars" id="parityChart"></div>
+                </div>
+
+                <div class="card stat-chart">
+                    <h3>Niskie / wysokie</h3>
+                    <div class="mini-bars" id="highLowChart"></div>
+                </div>
+
+                <div class="card stat-chart">
+                    <h3>Pokrycie dekad</h3>
+                    <div class="mini-bars" id="decadeChart"></div>
+                </div>
+            </section>
+
+            <section class="grid two">
+                <div class="card">
+                    <h3>Najczestsze pary</h3>
+                    <div class="combo-list" id="topPairsList"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Profil AI</h3>
+                    <div class="insight-list" id="aiInsightList"></div>
+                </div>
+            </section>
+        </section>
+
+        <section class="view" id="ai">
+            <section class="card ai-panel">
+                <div>
+                    <h2>Model AI</h2>
+                    <p class="muted">Model online korzysta z wynikow, statystyk i wygenerowanych zestawow zapisanych w Firestore.</p>
+                </div>
+
+                <div class="ai-actions">
+                    <button id="trainBtn"><i class="fa-solid fa-wand-magic-sparkles"></i> Generuj online</button>
+                    <button id="syncBtn" class="secondary"><i class="fa-solid fa-cloud-arrow-up"></i> Odswiez z bazy</button>
+                </div>
+
+                <div class="status-line" id="modelStatus">Laczenie z Firestore...</div>
+            </section>
+
+            <section class="card">
+                <h3>Parametry generatora</h3>
+                <label class="field">
+                    Liczba zestawow
+                    <input type="range" id="setCount" min="1" max="12" value="6">
+                    <strong id="setCountValue">6</strong>
+                </label>
+                <label class="field">
+                    Strategia
+                    <select id="strategySelect">
+                        <option value="balanced">🎲 Klasyczna</option>
+                        <option value="historical">📈 Historyczna</option>
+                        <option value="natural">🎯 Losowość naturalna</option>
+                        <option value="hybrid">🧠 AI Hybrid</option>
+                        <option value="hot">Hot numbers</option>
+                        <option value="cold">Cold numbers</option>
+                    </select>
+                </label>
+                <label class="field">
+                    Docelowa punktacja (opcjonalnie)
+                    <input type="number" id="targetScore" min="52" max="97" step="0.1" placeholder="np. 91">
+                </label>
+            </section>
+        </section>
+
+        <section class="view" id="history">
+            <section class="card history">
+                <h2>Historia</h2>
+                <div class="tab-bar" role="tablist" aria-label="Historia">
+                    <button class="active" data-history-tab="draws" type="button">Historia losowan</button>
+                    <button data-history-tab="wins" type="button">Historia wygranych</button>
+                </div>
+
+                <table id="drawHistoryPanel">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Liczby</th>
+                            <th>Euro</th>
+                            <th>Suma</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTable"></tbody>
+                </table>
+
+                <section class="winnings-list" id="winningsHistoryPanel" hidden></section>
+            </section>
+        </section>
+
+        <section class="view" id="saved">
+            <section class="card">
+                <h2>Zapisane zestawy</h2>
+                <p class="muted">Tutaj zostaja zestawy oznaczone gwiazdka. Po dodaniu faktycznego losowania aplikacja pokazuje trafienia i uzywa ich do korekty modelu.</p>
+            </section>
+
+            <section class="card">
+                <h3>Dodaj wlasny zestaw</h3>
+                <button class="ticket-toggle" type="button" data-ticket-panel-toggle="manualSetPanel" aria-expanded="false">
+                    <i class="fa-solid fa-plus"></i> Dodaj los
+                </button>
+                <div class="ticket-entry-panel" id="manualSetPanel" hidden>
+                    <form class="settings-grid manual-set-form" id="manualSetForm">
+                        <label class="field">Data losowania<input id="manualDrawDate" type="date" required></label>
+                        <input id="manualNumbers" type="hidden" required>
+                        <input id="manualEuro" type="hidden" required>
+                        <div class="ticket-picker" data-number-picker data-target="manualNumbers" data-max="50" data-count="5" data-label="Liczby 1-50"></div>
+                        <div class="ticket-picker euro" data-number-picker data-target="manualEuro" data-max="12" data-count="2" data-label="Euro 1-12"></div>
+                    </form>
+
+                    <div class="ai-actions">
+                        <button id="saveManualSetBtn"><i class="fa-solid fa-star"></i> Zapisz moj zestaw</button>
+                    </div>
+
+                    <div class="status-line" id="manualSetStatus">Aplikacja sama rozpozna typ zestawu i wyliczy ocene statystyczna.</div>
+                </div>
+            </section>
+
+            <section class="saved-list" id="savedSetsList"></section>
+        </section>
+
+        <section class="view" id="settings">
+            <section class="card admin-panel" id="adminPanel">
+                <h2>Panel admina</h2>
+                <p class="muted">Dodaj nowe losowanie. Po zapisie aplikacja przeliczy statystyki i wygeneruje nowe zestawy online.</p>
+                <br>
+                <button class="ticket-toggle" type="button" data-ticket-panel-toggle="drawPanel" aria-expanded="false">
+                    <i class="fa-solid fa-plus"></i> Dodaj wyniki
+                </button>
+                <div class="ticket-entry-panel" id="drawPanel" hidden>
+                    <form class="settings-grid" id="drawForm">
+                        <label class="field">Data losowania<input id="drawDate" type="date" required></label>
+                        <input id="drawNumbers" type="hidden" required>
+                        <input id="drawEuro" type="hidden" required>
+                        <div class="ticket-picker" data-number-picker data-target="drawNumbers" data-max="50" data-count="5" data-label="Liczby 1-50"></div>
+                        <div class="ticket-picker euro" data-number-picker data-target="drawEuro" data-max="12" data-count="2" data-label="Euro 1-12"></div>
+                    </form>
+
+                    <div class="ai-actions">
+                        <button id="saveDrawBtn"><i class="fa-solid fa-cloud-arrow-up"></i> Zapisz losowanie</button>
+                    </div>
+
+                    <div class="status-line" id="adminStatus">Panel widoczny tylko dla admina.</div>
+                </div>
+            </section>
+
+            <section class="card" hidden>
+                <h2>Firebase</h2>
+                <p class="muted">Aplikacja uzywa konfiguracji Firebase Web App i czyta dane z Firestore. Klucz administracyjny pozostaje tylko lokalnie poza hostingiem.</p>
+
+                <div class="firebase-status" id="firebaseStatus"></div>
+
+                <div class="settings-grid">
+                    <label class="field">apiKey<input id="fbApiKey" autocomplete="off"></label>
+                    <label class="field">authDomain<input id="fbAuthDomain" autocomplete="off"></label>
+                    <label class="field">projectId<input id="fbProjectId" autocomplete="off"></label>
+                    <label class="field">storageBucket<input id="fbStorageBucket" autocomplete="off"></label>
+                    <label class="field">messagingSenderId<input id="fbMessagingSenderId" autocomplete="off"></label>
+                    <label class="field">appId<input id="fbAppId" autocomplete="off"></label>
+                </div>
+
+                <div class="ai-actions">
+                    <button id="saveFirebaseBtn"><i class="fa-solid fa-floppy-disk"></i> Zapisz konfiguracje</button>
+                    <button id="testFirebaseBtn" class="secondary"><i class="fa-solid fa-plug-circle-check"></i> Sprawdz</button>
+                </div>
+            </section>
+        </section>
+
+    </main>
+
+    <nav class="bottom-nav">
+
+        <a class="active" data-view="dashboard">
+            <i class="fa-solid fa-house"></i>
+        </a>
+
+        <a data-view="stats">
+            <i class="fa-solid fa-chart-column"></i>
+        </a>
+
+        <a data-view="ai">
+            <i class="fa-solid fa-brain"></i>
+        </a>
+
+        <a data-view="saved">
+            <i class="fa-solid fa-star"></i>
+        </a>
+
+        <a data-view="history">
+            <i class="fa-solid fa-clock"></i>
+        </a>
+
+        <a class="admin-only" data-view="settings">
+            <i class="fa-solid fa-gear"></i>
+        </a>
+
+    </nav>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="firebase-config.js?v=20260624-history-tabs"></script>
+<script src="app.js?v=20260809-scoring-v5"></script>
+
+</body>
+
+</html>
